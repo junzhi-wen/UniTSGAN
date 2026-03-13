@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+# Earthquakes generation
+# python clean_pretsgan/src/main.py --output_dir logs --log_name Earthquakes --data_dir ../mvts_transformer/MVTS_datasets/Earthquakes --train_pattern TRAIN_imb_r10 --test_pattern TEST_imb_r10 --minority_class 1 --evaluation_mode generation --load_G --G_path ../mvts_transformer/baseline/Earthquakes/pretrain_minority_2025-07-31_22-59-25_E7l/checkpoints/model_best.pth --epochs 200 --num_layers_G 3 --n_heads_G 16 --d_model_G 128 --dim_feedforward_G 256 --num_layers_D 3 --n_heads_D 16 --d_model_D 128 --dim_feedforward_D 256 --hidden_dim 512 --batch_size 32 --lr_D 1e-3 --lr_G 1e-2 --save_every 1 --result_file PreTSGAN_generation_eval
+
+# EthanolConcentration generation
+# python clean_pretsgan/src/main.py --output_dir logs --log_name EthanolConcentration --data_dir ../mvts_transformer/MVTS_datasets/EthanolConcentration --train_pattern TRAIN_imb_r10 --test_pattern TEST_imb_r10 --minority_class 1 --evaluation_mode generation --epochs 200 --num_layers_G 1 --n_heads_G 8 --d_model_G 64 --dim_feedforward_G 256 --num_layers_D 1 --n_heads_D 8 --d_model_D 64 --dim_feedforward_D 256 --hidden_dim 512 --batch_size 32 --lr_D 1e-3 --lr_G 1e-3 --save_every 1 --clf_weight_G 0.5 --result_file PreTSGAN_generation_eval
+
+# FaceDetection generation
+# python clean_pretsgan/src/main.py --output_dir logs --log_name FaceDetection --data_dir ../mvts_transformer/MVTS_datasets/FaceDetection --train_pattern TRAIN_imb_r10 --test_pattern TEST_imb_r10 --minority_class 1 --evaluation_mode generation --load_G --G_path ../mvts_transformer/baseline/FaceDetection/pretrain_minority_2025-07-31_22-47-39_VhA/checkpoints/model_best.pth --epochs 200 --num_layers_G 3 --n_heads_G 8 --d_model_G 128 --dim_feedforward_G 256 --num_layers_D 3 --n_heads_D 8 --d_model_D 128 --dim_feedforward_D 256 --hidden_dim 512 --batch_size 32 --lr_D 1e-3 --lr_G 1e-3 --save_every 1 --clf_weight_G 0.7 --result_file PreTSGAN_generation_eval
+
+# PEMS-SF generation
+# python clean_pretsgan/src/main.py --output_dir logs --log_name PEMS-SF --data_dir ../mvts_transformer/MVTS_datasets/PEMS-SF --train_pattern TRAIN_imb_r10 --test_pattern TEST_imb_r10 --minority_class 1 --evaluation_mode generation --epochs 200 --num_layers_G 3 --n_heads_G 16 --d_model_G 128 --dim_feedforward_G 256 --num_layers_D 3 --n_heads_D 16 --d_model_D 128 --dim_feedforward_D 256 --hidden_dim 512 --batch_size 32 --lr_D 1e-3 --lr_G 1e-3 --save_every 1 --clf_weight_G 0.5 --result_file PreTSGAN_generation_eval
+
+# SelfRegulationSCP2 generation
+# python clean_pretsgan/src/main.py --output_dir logs --log_name SelfRegulationSCP2 --data_dir ../mvts_transformer/MVTS_datasets/SelfRegulationSCP2 --train_pattern TRAIN_imb_r10 --test_pattern TEST_imb_r10 --minority_class 1 --evaluation_mode generation --load_G --G_path ../mvts_transformer/baseline/SelfRegulationSCP2/pretrain_minority_2025-07-31_23-01-37_aRM/checkpoints/model_best.pth --epochs 200 --num_layers_G 3 --n_heads_G 8 --d_model_G 256 --dim_feedforward_G 512 --num_layers_D 3 --n_heads_D 8 --d_model_D 256 --dim_feedforward_D 512 --hidden_dim 512 --batch_size 32 --lr_D 1e-3 --lr_G 1e-3 --save_every 1 --clf_weight_G 0.7 --result_file PreTSGAN_generation_eval
+
+# Tiselac generation
+# python clean_pretsgan/src/main.py --output_dir logs --log_name Tiselac --data_dir ../mvts_transformer/MVTS_datasets/Tiselac --train_pattern TRAIN_imb_r10 --test_pattern TEST_imb_r10 --minority_class 1 --evaluation_mode generation --load_G --G_path ../mvts_transformer/baseline/Tiselac/pretrain_minority_2025-07-31_23-05-45_KBE/checkpoints/model_best.pth --epochs 200 --num_layers_G 3 --n_heads_G 16 --d_model_G 128 --dim_feedforward_G 256 --num_layers_D 3 --n_heads_D 16 --d_model_D 128 --dim_feedforward_D 256 --hidden_dim 512 --batch_size 32 --lr_D 1e-3 --lr_G 1e-3 --save_every 1 --clf_weight_G 0.7 --result_file PreTSGAN_generation_eval
+
+# SWAN-SF classification with four validation/test splits
+python clean_pretsgan/src/main.py --output_dir logs --log_name SWAN-SF_clf_results --data_dir ../mvts_transformer/MVTS_datasets/SWAN-SF --train_pattern ENTIRE_P1 --minority_class 1 --test_pattern ENTIRE_P2 TEST_P3_4PARAMETER TEST_P4_4PARAMETER TEST_P5_4PARAMETER --evaluation_mode classification --epochs 5000 --num_layers_G 1 --n_heads_G 8 --d_model_G 64 --dim_feedforward_G 512 --num_layers_D 1 --n_heads_D 4 --d_model_D 32 --dim_feedforward_D 256 --hidden_dim 128 --lr_D 1e-3 --lr_G 1e-3 --result_file PreTSGAN_classification_eval
